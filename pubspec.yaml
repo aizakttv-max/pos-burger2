@@ -1,0 +1,21 @@
+name: pos_burger
+description: POS hamburguesería (Windows + Android)
+publish_to: none
+version: 1.0.0+1
+environment:
+  sdk: ">=3.14.0 <4.0.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  supabase_flutter: ^2.18.3
+  intl: ^0.20.2
+  shared_preferences: ^2.5.5
+  ffi: ^2.1.0
+  esc_pos_utils_plus: ^2.0.4
+  image: ^4.5.4
+  window_manager: ^0.7.1
+  url_launcher: ^6.3.2
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/logo.png
