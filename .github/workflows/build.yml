@@ -44,8 +44,18 @@ jobs:
           $HOME/flutter/bin/flutter --version
       - run: flutter create --platforms=windows,android .
       - run: flutter pub get
-      - run: flutter create --platforms=android .
-      - run: flutter build apk --release -t lib/main_admin.dart
+      - run: sed -i 's#<application#<uses-permission android:name="android.permission.INTERNET"/>\n    <application#' android/app/src/main/AndroidManifest.xml
+      - run: flutter pub get
+      - name: Compilar APK de administrador con reintento ante fallos de red
+        run: |
+          for attempt in 1 2 3; do
+            echo "Intento $attempt de compilación Android..."
+            if flutter build apk --release -t lib/main_admin.dart; then
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
       - run: cp build/app/outputs/flutter-apk/app-release.apk pos-admin.apk
       - uses: actions/upload-artifact@v4
         with:
