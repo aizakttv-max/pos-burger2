@@ -182,6 +182,7 @@ Future<List<int>> buildKitchen(
   b += g.reset();
   b += g.text('COCINA', styles: const PosStyles(align: PosAlign.center, bold: true));
   b += g.text('#${sale['number'] ?? 0}  $hora', styles: big);
+  b += g.text(clean('${sale['order_type'] ?? 'Mesa'}'.toUpperCase()), styles: big);
   b += g.hr();
   for (final l in lines) {
     final qty = (l['qty'] as num?)?.toInt() ?? 0;
@@ -234,7 +235,18 @@ Future<List<int>> buildEscPos(
 
   final t =
       DateFormat('dd/MM/yyyy HH:mm').format(_parseSaleDate(sale['created_at']));
-  b += g.text('Pedido #${sale['number'] ?? 0}   $t');
+  const destacado = PosStyles(
+    align: PosAlign.center,
+    bold: true,
+    height: PosTextSize.size2,
+    width: PosTextSize.size2,
+  );
+  b += g.text('Pedido #${sale['number'] ?? 0}', styles: destacado);
+  b += g.text(
+    clean('${sale['order_type'] ?? 'Mesa'}'.toUpperCase()),
+    styles: destacado,
+  );
+  b += g.text(t);
   b += g.text(clean('Cajero: ${sale['cashier'] ?? ''}'));
   b += g.hr();
 
@@ -515,7 +527,15 @@ class _TicketPreviewDialogState extends State<TicketPreviewDialog> {
                               ),
                             ),
                           _DashedDivider(color: dashColor),
-                          Text('Pedido N° $number'),
+                          Text(
+                            'Pedido N° $number\n${'${widget.sale['order_type'] ?? 'Mesa'}'.toUpperCase()}',
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w800,
+                              color: inkColor,
+                            ),
+                          ),
                           Text(fechaStr),
                           _DashedDivider(color: dashColor),
                           for (final l in widget.lines) ...[

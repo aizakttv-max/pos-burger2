@@ -182,9 +182,27 @@ class _CajaHomeState extends State<CajaHome> {
       (s, e) => s + ((byId[e.key]?['price'] ?? 0) as num) * e.value,
     );
 
+    final type = await showDialog<String>(
+      context: context,
+      builder: (ctx) => SimpleDialog(
+        title: const Text('¿El pedido es para la mesa o para llevar?'),
+        children: [
+          for (final t in const ['Mesa', 'Para llevar'])
+            SimpleDialogOption(
+              onPressed: () => Navigator.pop(ctx, t),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: Text(t, style: const TextStyle(fontSize: 20)),
+              ),
+            ),
+        ],
+      ),
+    );
+    if (type == null || !mounted) return;
+
     setState(() => _busy = true);
     try {
-      final rawSale = await createSale(items, _payment);
+      final rawSale = await createSale(items, _payment, type);
       final sale = <String, dynamic>{
         'created_at': DateTime.now().toIso8601String(),
         'cashier': widget.profile['username'] ?? '',
@@ -294,6 +312,13 @@ class _CajaHomeState extends State<CajaHome> {
         false;
 
     if (!confirmar) return;
+
+    try {
+      await closeRegister();
+    } catch (e) {
+      if (mounted) snack(context, 'No se pudo cerrar la caja: $e');
+      return;
+    }
 
     try {
       await db.auth.signOut();

@@ -1,9 +1,10 @@
 -- BORRA las tablas del POS de pruebas anteriores. Úsalo SOLO si ya ejecutaste una versión vieja del
 -- schema y te da errores. Después ejecuta schema.sql completo y, al final, el bloque de usuarios de abajo.
 drop view if exists monthly_summary, daily_summary;
-drop table if exists recipes, app_version, sale_items, sales, expenses, stock, products, branches, profiles cascade;
+drop table if exists recipes, app_version, order_counters, sale_items, sales, expenses, stock, products, branches, profiles cascade;
 drop function if exists create_sale(jsonb, text, text) cascade;
 drop function if exists create_sale(jsonb, text) cascade;
+drop function if exists close_register() cascade;
 drop function if exists is_admin() cascade;
 drop function if exists my_branch() cascade;
 drop function if exists handle_new_user() cascade;

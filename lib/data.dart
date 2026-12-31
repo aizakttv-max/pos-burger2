@@ -35,8 +35,12 @@ Future<void> assignBranch(String profileId, String? branchId) =>
     db.from('profiles').update({'branch_id': branchId}).eq('id', profileId);
 
 /// Lanza PostgrestException "SIN_STOCK:<producto>" si no alcanza el inventario.
-Future<DataRowMap> createSale(List<DataRowMap> items, String payment) async => Map<String, dynamic>.from(
-    await db.rpc('create_sale', params: {'p_items': items, 'p_payment': payment}) as Map);
+Future<DataRowMap> createSale(
+        List<DataRowMap> items, String payment, String type) async => Map<String, dynamic>.from(
+    await db.rpc('create_sale', params: {'p_items': items, 'p_payment': payment, 'p_type': type}) as Map);
+
+/// Reinicia la numeración de pedidos de la sucursal.
+Future<void> closeRegister() => db.rpc('close_register');
 
 Future<List<DataRowMap>> summary(String view) async => List<DataRowMap>.from(await db
     .from(view).select().order(view == 'daily_summary' ? 'day' : 'month', ascending: false)
